@@ -1,0 +1,29 @@
+{
+  "pieces": {
+    "bibliotheque": "bookcase",
+    "bureau": "desk",
+    "canape-coussins": "sofa-cushions",
+    "canape": "sofa",
+    "chaise": "chair",
+    "ecran": "monitor",
+    "fauteuil-amphi": "auditorium-seat",
+    "plante": "planter",
+    "porte-vitree-battant": "glass-door-leaf",
+    "porte-vitree-cadre": "glass-door-frame",
+    "pupitre": "lectern",
+    "table-cafe": "cafe-table",
+    "table-reunion": "meeting-table",
+    "tableau": "whiteboard"
+  },
+  "materials": {
+    "chene": "oak",
+    "metal": "metal",
+    "coque": "shell",
+    "tissu": "fabric",
+    "accent": "accent",
+    "verre": "glass",
+    "blanc": "white",
+    "gres": "stoneware",
+    "ecran": "screen"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "auditorium-seat": {
+    "file": "glb/auditorium-seat.glb",
+    "width_m": 0.65,
+    "depth_m": 0.76,
+    "height_m": 0.91,
+    "triangles": 2330,
+    "bytes": 57788,
+    "materials": [
+      "fabric",
+      "metal",
+      "oak"
+    ]
+  },
+  "bookcase": {
+    "file": "glb/bookcase.glb",
+    "width_m": 1.6,
+    "depth_m": 0.35,
+    "height_m": 1.8,
+    "triangles": 2128,
+    "bytes": 116716,
+    "materials": [
+      "accent",
+      "fabric",
+      "metal",
+      "oak",
+      "white"
+    ]
+  },
+  "cafe-table": {
+    "file": "glb/cafe-table.glb",
+    "width_m": 0.7,
+    "depth_m": 0.7,
+    "height_m": 0.74,
+    "triangles": 880,
+    "bytes": 28576,
+    "materials": [
+      "metal",
+      "oak"
+    ]
+  },
+  "chair": {
+    "file": "glb/chair.glb",
+    "width_m": 0.47,
+    "depth_m": 0.51,
+    "height_m": 0.8,
+    "triangles": 2040,
+    "bytes": 44548,
+    "materials": [
+      "metal",
+      "shell"
+    ]
+  },
+  "desk": {
+    "file": "glb/desk.glb",
+    "width_m": 1.4,
+    "depth_m": 0.7,
+    "height_m": 0.74,
+    "triangles": 838,
+    "bytes": 25152,
+    "materials": [
+      "metal",
+      "oak"
+    ]
+  },
+  "glass-door": {
+    "file": "glb/glass-door.glb",
+    "width_m": 0.98,
+    "depth_m": 0.15,
+    "height_m": 2.14,
+    "triangles": 460,
+    "bytes": 16680,
+    "materials": [
+      "glass",
+      "metal"
+    ]
+  },
+  "lectern": {
+    "file": "glb/lectern.glb",
+    "width_m": 0.62,
+    "depth_m": 0.5,
+    "height_m": 1.14,
+    "triangles": 338,
+    "bytes": 12880,
+    "materials": [
+      "metal",
+      "oak"
+    ]
+  },
+  "meeting-table": {
+    "file": "glb/meeting-table.glb",
+    "width_m": 2.4,
+    "depth_m": 1.1,
+    "height_m": 0.74,
+    "triangles": 2720,
+    "bytes": 65596,
+    "materials": [
+      "metal",
+      "oak"
+    ]
+  },
+  "monitor": {
+    "file": "glb/monitor.glb",
+    "width_m": 0.62,
+    "depth_m": 0.17,
+    "height_m": 0.47,
+    "triangles": 480,
+    "bytes": 16728,
+    "materials": [
+      "metal",
+      "screen"
+    ]
+  },
+  "planter": {
+    "file": "glb/planter.glb",
+    "width_m": 0.43,
+    "depth_m": 0.43,
+    "height_m": 1.02,
+    "triangles": 1400,
+    "bytes": 31196,
+    "materials": [
+      "oak",
+      "stoneware"
+    ]
+  },
+  "sofa": {
+    "file": "glb/sofa.glb",
+    "width_m": 1.64,
+    "depth_m": 0.79,
+    "height_m": 0.85,
+    "triangles": 2652,
+    "bytes": 57260,
+    "materials": [
+      "accent",
+      "fabric",
+      "oak"
+    ]
+  },
+  "whiteboard": {
+    "file": "glb/whiteboard.glb",
+    "width_m": 1.8,
+    "depth_m": 0.08,
+    "height_m": 1.0,
+    "triangles": 212,
+    "bytes": 9200,
+    "materials": [
+      "metal",
+      "white"
+    ]
+  }
+}

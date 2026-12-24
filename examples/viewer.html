@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>office-furniture-3d</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #ece4f2; font: 15px system-ui, sans-serif; }
+  canvas { display: block; }
+  p { position: fixed; left: 16px; bottom: 8px; color: #4a4452; }
+</style>
+<p>Drag to rotate, scroll to zoom. Click the door to open it.</p>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+                 "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+<script type="module">
+  import * as THREE from "three";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+  // piece, x, z, rotation in degrees, y
+  const LAYOUT = [
+    ["bookcase", -3.4, -2.6, 0], ["whiteboard", 0, -2.8, 0], ["glass-door", 3.2, -2.6, 0],
+    ["sofa", -3.4, -0.2, 0], ["cafe-table", -1.5, 0.1, 0], ["planter", -4.8, -1.2, 0], ["lectern", 4.6, -1.4, -25],
+    ["desk", -3, 2.2, 180], ["monitor", -3, 2.35, 180, 0.74], ["chair", -3, 1.5, 0],
+    ["meeting-table", 0.8, 1.6, 0], ["chair", 0.2, 0.75, 0], ["chair", 1.4, 0.75, 0], ["chair", 0.2, 2.45, 180], ["chair", 1.4, 2.45, 180],
+    ["auditorium-seat", 4.2, 1.8, -20],
+  ];
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.body.append(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#ece4f2");
+  scene.add(new THREE.HemisphereLight("#ffffff", "#c9bba8", 2));
+  const sun = new THREE.DirectionalLight("#fff1dc", 2.6);
+  sun.position.set(-5, 9, 6);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
+  sun.shadow.radius = 4;
+  scene.add(sun);
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(12, 0.1, 8), new THREE.MeshStandardMaterial({ color: "#d9c3a5", roughness: 0.8 }));
+  floor.position.y = -0.051;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  camera.position.set(8, 8.5, 13);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0.5, 0);
+  controls.maxPolarAngle = Math.PI / 2.1;
+
+  const loader = new GLTFLoader();
+  const cache = new Map();
+  const load = (name) => cache.get(name) ?? cache.set(name, loader.loadAsync(`../glb/${name}.glb`)).get(name);
+  const leaves = [];
+  await Promise.all(LAYOUT.map(async ([name, x, z, degrees, y = 0]) => {
+    const piece = (await load(name)).scene.clone(true);
+    piece.position.set(x, y, z);
+    piece.rotation.y = THREE.MathUtils.degToRad(degrees);
+    piece.traverse((node) => {
+      if (node.isMesh) node.castShadow = node.receiveShadow = true;
+      if (node.isMesh && node.name.startsWith("glass-door-leaf")) leaves.push(node);
+    });
+    scene.add(piece);
+  }));
+  document.body.dataset.ready = String(scene.children.length);
+
+  let open = false;
+  const ray = new THREE.Raycaster();
+  renderer.domElement.addEventListener("click", (e) => {
+    ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2), camera);
+    if (ray.intersectObjects(leaves).length) open = !open;
+  });
+  const resize = () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  };
+  addEventListener("resize", resize);
+  resize();
+  renderer.setAnimationLoop(() => {
+    for (const leaf of leaves) leaf.rotation.y += ((open ? -1.2 : 0) - leaf.rotation.y) * 0.08;
+    controls.update();
+    renderer.render(scene, camera);
+  });
+</script>
+</html>
